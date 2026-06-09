@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Dimsum Order</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    padding:20px;
+}
+
+.box{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}
+
+.menu{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+    align-items:center;
+}
+
+button{
+    width:35px;
+    height:35px;
+}
+
+.reset{
+    width:100%;
+    height:45px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+input{
+    width:100%;
+    height:35px;
+    font-size:16px;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🥟 DIMSUM ORDER</h1>
+
+<div class="menu">
+
+<b>Dimsum Mentai (3pcs)</b>
+
+<div>
+
+<button onclick="kurangmentai3pcs()">-</button>
+
+<span id="mentai3pcs">0</span>
+
+<button onclick="tambahmentai3pcs()">+</button>
+
+</div>
+
+</div>
+
+<div class="menu">
+
+<b>Dimsum Mentai (6pcs)</b>
+
+<div>
+
+<button onclick="kurangmentai6pcs()">-</button>
+
+<span id="mentai6pcs">0</span>
+
+<button onclick="tambahmentai6pcs()">+</button>
+
+</div>
+
+</div>
+
+<div class="menu">
+
+<b>Dimsum Ori (3pcs)</b>
+
+<div>
+
+<button onclick="kurangori3pcs()">-</button>
+
+<span id="ori3pcs">0</span>
+
+<button onclick="tambahori3pcs()">+</button>
+
+</div>
+
+</div>
+
+<hr>
+
+<h2>🛒 Keranjang</h2>
+
+<p>Mentai (3pcs) : <span id="hasilmentai3pcs">0</span></p>
+
+<p>Mentai (6pcs) : <span id="hasilmentai6pcs">0</span></p>
+
+<p>Ori (3pcs) : <span id="hasilori3pcs">0</span></p>
+
+<hr>
+
+<h2>💰 Total Harga</h2>
+
+<p>Mentai (3pcs) : Rp <span id="totalmentai3pcs">0</span></p>
+
+<p>Mentai (6pcs) : Rp <span id="totalmentai6pcs">0</span></p>
+
+<p>Ori (3pcs) : Rp <span id="totalori3pcs">0</span></p>
+
+<hr>
+
+<h2>Total Bayar</h2>
+
+<h1>Rp <span id="grandTotal">0</span></h1>
+
+<hr>
+
+<h2>💵 Pembayaran</h2>
+
+<input
+type="number"
+id="uangBayar"
+placeholder="Masukkan uang pembeli"
+onkeyup="hitungKembalian()">
+
+<hr>
+
+<h2>🪙 Kembalian</h2>
+
+<h1>Rp <span id="kembalian">0</span></h1>
+
+<button class="reset" onclick="resetPesanan()">
+🔄 RESET PESANAN
+</button>
+
+</div>
+
+<script>
+
+let mentai3pcs = 0
+let mentai6pcs = 0
+let ori3pcs = 0
+
+const hargaMentai3pcs = 15000
+const hargaMentai6pcs = 30000
+const hargaOri3pcs = 12000
+
+let grandTotal = 0
+
+function refresh(){
+
+document.getElementById("mentai3pcs").innerHTML = mentai3pcs
+document.getElementById("mentai6pcs").innerHTML = mentai6pcs
+document.getElementById("ori3pcs").innerHTML = ori3pcs
+
+document.getElementById("hasilmentai3pcs").innerHTML = mentai3pcs
+document.getElementById("hasilmentai6pcs").innerHTML = mentai6pcs
+document.getElementById("hasilori3pcs").innerHTML = ori3pcs
+
+let totalMentai3pcs = mentai3pcs * hargaMentai3pcs
+let totalMentai6pcs = mentai6pcs * hargaMentai6pcs
+let totalOri3pcs = ori3pcs * hargaOri3pcs
+
+document.getElementById("totalmentai3pcs").innerHTML = totalMentai3pcs
+document.getElementById("totalmentai6pcs").innerHTML = totalMentai6pcs
+document.getElementById("totalori3pcs").innerHTML = totalOri3pcs
+
+grandTotal =
+totalMentai3pcs +
+totalMentai6pcs +
+totalOri3pcs
+
+document.getElementById("grandTotal").innerHTML = grandTotal
+
+}
+
+function hitungKembalian(){
+
+let uang = Number(document.getElementById("uangBayar").value)
+
+let kembalian = uang - grandTotal
+
+if(kembalian < 0){
+    kembalian = 0
+}
+
+document.getElementById("kembalian").innerHTML = kembalian
+
+}
+
+function resetPesanan(){
+
+    // Reset jumlah pesanan
+    mentai3pcs = 0
+    mentai6pcs = 0
+    ori3pcs = 0
+
+    // Reset total
+    grandTotal = 0
+
+    // Kosongkan input pembayaran
+    document.getElementById("uangBayar").value = ""
+
+    // Reset kembalian
+    document.getElementById("kembalian").innerHTML = 0
+
+    // Update tampilan
+    refresh()
+
+}
+
+function tambahmentai3pcs(){
+mentai3pcs++
+refresh()
+}
+
+function kurangmentai3pcs(){
+if(mentai3pcs>0){
+mentai3pcs--
+}
+refresh()
+}
+
+function tambahmentai6pcs(){
+mentai6pcs++
+refresh()
+}
+
+function kurangmentai6pcs(){
+if(mentai6pcs>0){
+mentai6pcs--
+}
+refresh()
+}
+
+function tambahori3pcs(){
+ori3pcs++
+refresh()
+}
+
+function kurangori3pcs(){
+if(ori3pcs>0){
+ori3pcs--
+}
+refresh()
+}
+
+refresh()
+
+</script>
+
+</body>
+</html>
